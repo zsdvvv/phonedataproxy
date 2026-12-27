@@ -58,6 +58,9 @@ h2{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
 .get .t{font-size:18px;line-height:1.3}
 .get .m{display:block;font-weight:500;font-size:13px;opacity:.85}
 .file{margin:8px 2px 0;color:var(--sub);font-size:13px}
+.keybox{margin-bottom:14px;border-color:var(--accent)}
+.keybox .file{word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.5}
+.copy{appearance:none;margin-top:10px;width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 
 ol.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
 ol.steps li{position:relative;padding:0 0 16px 44px;counter-increment:s}
@@ -106,6 +109,17 @@ footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
     </div>
   </header>
 
+  <div class="card keybox" id="keybox" hidden>
+    <h2>라이선스 키를 받았습니다</h2>
+    <p class="muted" id="keyhow">메인폰에서 아래 단추를 누르면 앱에 바로 들어갑니다.</p>
+    <a class="get" id="keyopen" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/></svg>
+      <span class="t">앱에 넣기<span class="m">메인폰에 앱이 깔려 있어야 합니다</span></span>
+    </a>
+    <button class="copy" id="keycopy" type="button">키 복사</button>
+    <p class="file" id="keytext"></p>
+  </div>
+
   <div class="pick" role="tablist" aria-label="받는 기기">
     <button role="tab" id="tab-phone" aria-controls="phone" aria-selected="true">폰·패드<small>메인폰·서브폰 공용 앱</small></button>
     <button role="tab" id="tab-pc" aria-controls="pc" aria-selected="false">PC<small>윈도우 10·11</small></button>
@@ -116,11 +130,11 @@ footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
     <div class="card">
       <h2>앱 받기</h2>
       <p class="muted">메인폰과 서브폰 모두 같은 앱 하나를 깝니다.</p>
-      <a class="get" href="https://github.com/zsdvvv/phonedataproxy/releases/download/v0.5/PhoneDataProxy_v0.5.apk" download>
+      <a class="get" href="https://github.com/zsdvvv/phonedataproxy/releases/download/v0.6/PhoneDataProxy_v0.6.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span class="t">안드로이드 앱 받기<span class="m">v0.5 · 3.1MB · 2026.12.23</span></span>
+        <span class="t">안드로이드 앱 받기<span class="m">v0.6 · 3.2MB · 2026.12.27</span></span>
       </a>
-      <p class="file">PhoneDataProxy_v0.5.apk</p>
+      <p class="file">PhoneDataProxy_v0.6.apk</p>
       <div class="note"><b>설치할 때</b> <span class="nw">「출처를 알 수 없는 앱」</span>을 물으면 이번 한 번만 허용합니다. 받은 파일은 알림창이나 <span class="nw">「내 파일 › 다운로드」</span>에 있습니다.</div>
     </div>
 
@@ -156,24 +170,28 @@ footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
   <!-- PC -->
   <section id="pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
     <div class="card">
-      <h2>PC용 파일 받기</h2>
-      <p class="muted">윈도우 PC에서 받습니다. 폰 앱도 함께 들어 있습니다.</p>
-      <a class="get" href="https://github.com/zsdvvv/phonedataproxy/releases/download/v0.5/PhoneDataProxy_PC_v0.5.zip" download>
+      <h2>PC용 프로그램 받기</h2>
+      <p class="muted">윈도우 PC에서 받습니다. 파일 하나이고, 따로 깔 것이 없습니다.</p>
+      <a class="get" href="https://github.com/zsdvvv/phonedataproxy/releases/download/v0.6/PhoneDataProxy_PC_v0.6.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span class="t">PC용 zip 받기<span class="m">v0.5 · 9.7MB · 2026.12.23</span></span>
+        <span class="t">PC용 프로그램 받기<span class="m">v0.6 · 9.3MB · 2026.12.27</span></span>
       </a>
-      <p class="file">PhoneDataProxy_PC_v0.5.zip</p>
+      <p class="file">PhoneDataProxy_PC_v0.6.exe</p>
     </div>
 
     <div class="card">
       <h2>쓰는 법</h2>
       <ol class="steps">
-        <li><b>받은 zip을 오른쪽 클릭 › 「압축 풀기」</b><span>zip 안에서 바로 실행하면 안 됩니다. 풀린 폴더를 원하는 곳에 둡니다.</span></li>
         <li><b>PC를 메인폰의 핫스팟에 붙이기</b><span>메인폰 앱이 「켜짐」인지 먼저 봅니다. USB 테더링도 됩니다.</span></li>
-        <li><b>「PC」 폴더의 「시작.bat」 실행</b><span>관리자 확인 창에서 「예」를 한 번 누릅니다.</span></li>
-        <li><b><span class="nw">「PC 전체 인터넷: 켜짐」</span>이 나오면 끝</b><span>창은 열어 둡니다. 끝낼 때는 창에서 Q를 누르거나 「끄기.bat」을 실행합니다.</span></li>
+        <li><b>받은 파일 실행</b><span>관리자 확인 창에서 「예」를 누릅니다. 바탕 화면에 <span class="nw">「폰데이터 프록시」</span> 바로 가기가 생깁니다.</span></li>
+        <li><b>「켜기」 누르기</b><span>메인폰을 저절로 찾아 PC의 모든 인터넷을 메인폰 앱으로 보냅니다. 다음부터는 윈도우를 켜면 저절로 켜집니다.</span></li>
       </ol>
       <div class="note"><b>처음 실행할 때</b> <span class="nw">「Windows의 PC 보호」</span> 창이 뜨면 <span class="nw">「추가 정보」 › 「실행」</span>을 누릅니다. 인터넷에서 받은 파일이라 한 번 묻는 것입니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>끊기거나 느릴 때</h2>
+      <p class="muted">프로그램의 <span class="nw">「상태 점검」</span>에서 이상이 있는 항목과 고치는 법을 보여 줍니다. <span class="nw">「끊김 원인 찾기」</span>는 60초 동안 측정해 무선 구간 탓인지 통신사 구간 탓인지 가려 줍니다.</p>
     </div>
 
     <div class="card qr" id="qrbox">
@@ -185,18 +203,24 @@ footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
     </div>
   </section>
 
+  <div class="card" style="margin-top:12px">
+    <h2>라이선스</h2>
+    <p class="muted">처음 7일은 그냥 쓸 수 있습니다. 그 뒤에는 라이선스 키가 필요합니다. 키는 <b>메인폰 앱 하나에만</b> 넣고, 서브폰과 PC는 붙은 메인폰을 따릅니다. 키 링크를 받았다면 메인폰에서 열어 <span class="nw">「앱에 넣기」</span>만 누르면 됩니다.</p>
+  </div>
+
   <details>
     <summary>알아 둘 것</summary>
     <ul>
       <li>메인폰 앱이 꺼지면 PC·서브폰의 인터넷도 멈춥니다. 핫스팟 데이터로 새지 않게 일부러 막아 두는 것입니다.</li>
       <li>통신사 요금제·약관에 따라 핫스팟·테더링 사용이 제한될 수 있습니다. 요금제 조건을 먼저 확인해 주세요.</li>
-      <li>회사 VPN은 PC 창에 <span class="nw">「PC 전체 인터넷: 켜짐」</span>이 나온 뒤에 접속합니다.</li>
-      <li>들어 있는 부품: hev-socks5-tunnel(MIT), tun2socks(GPL-3.0), Wintun, Android adb. 자세한 것은 zip 안 「PC/parts/부품_라이선스.txt」에 있습니다.</li>
+      <li>회사 VPN은 PC 프로그램에 <span class="nw">「PC 전체 인터넷 켜짐」</span>이 나온 뒤에 접속합니다.</li>
+      <li>앱과 PC 프로그램은 새 판이 나오면 저절로 바뀝니다. 끄려면 앱의 「상태 점검」, PC의 「설정」에서 끕니다.</li>
+      <li>들어 있는 부품: hev-socks5-tunnel(MIT), tun2socks(GPL-3.0), Wintun, Pretendard 글꼴. 자세한 것은 PC 프로그램의 <span class="nw">「정보·라이선스」</span>에 있습니다.</li>
       <li><a href="https://github.com/zsdvvv/phonedataproxy/releases">지난 판 모두 보기</a></li>
     </ul>
   </details>
 
-  <footer>v0.5 · 2026.12.23 올림</footer>
+  <footer>v0.6 · 2026.12.27 올림</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -216,6 +240,24 @@ footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
 
   var ua = navigator.userAgent || '';
   var h = (location.hash || '').slice(1);
+  // 주소 끝에 #key=PDP1.… 이 붙어 왔으면 「앱에 넣기」를 보여 준다
+  var km = /^key=(PDP1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(h);
+  if (km) {
+    var key = km[1]; h = 'phone';
+    document.getElementById('keybox').hidden = false;
+    document.getElementById('keytext').textContent = key;
+    document.getElementById('keyopen').href = 'phonedataproxy://license/' + key;
+    document.getElementById('keycopy').onclick = function(){
+      var b = this;
+      function done(){ b.textContent = '복사했습니다'; setTimeout(function(){ b.textContent = '키 복사'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, function(){});
+      else { var r = document.createRange(); r.selectNode(document.getElementById('keytext')); var g = getSelection(); g.removeAllRanges(); g.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+    };
+    if (!/Android/i.test(ua)) {
+      document.getElementById('keyopen').hidden = true;
+      document.getElementById('keyhow').textContent = '이 주소를 메인폰에서 열면 「앱에 넣기」 단추가 나옵니다. PC에서는 「키 복사」를 눌러, PC 프로그램의 「정보·라이선스」에 붙여 넣으면 메인폰으로 보냅니다.';
+    }
+  }
   var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
   var which = (h === 'pc') ? 'pc' : (h === 'phone' || h === 'main' || h === 'sub') ? 'phone' : (mobile ? 'phone' : 'pc');
   show(which, false);
